@@ -1,4 +1,4 @@
-FROM oven/bun:1.4.4-debian@sha256:93d5032fe06d163427822dc1598f420363759bb18155c9cc90eb1be05a64a19e AS electron
+FROM oven/bun:1.4.5-debian@sha256:3dddea58e1f8f2240eca906b023fedb944f9a8352515a35309fd0c879fe00aaa AS electron
 
 WORKDIR /proof
 COPY internal/app/testing/maliciousinstance/electron/package.json ./
@@ -6,7 +6,7 @@ COPY internal/app/testing/maliciousinstance/electron/bun.lock ./
 RUN bun install --frozen-lockfile \
     && node node_modules/electron/install.js
 
-FROM golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea
+FROM golang:1.27.4-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34
 
 RUN apt-get update \
     && apt-get install --yes --no-install-recommends \
