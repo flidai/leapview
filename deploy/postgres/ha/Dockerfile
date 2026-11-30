@@ -1,6 +1,6 @@
 # Patroni is built locally so its PostgreSQL base and Python dependencies are
 # explicit and reviewable. The runner always rebuilds this disposable image.
-FROM docker.io/library/postgres:18-alpine@sha256:123b17998ccaf47e53b502e8c6a1e79afd8f579c6f3eec83c563da026f957395
+FROM docker.io/library/postgres:19-alpine@sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f
 
 COPY requirements.lock /tmp/requirements.lock
 RUN apk add --no-cache 'python3=3.14.7-r1' \
