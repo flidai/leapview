@@ -1,6 +1,6 @@
 # Source commit from RELEASE.2025-09-07T16-13-09Z; builder toolchain pinned below.
 # Build our disposable test fixture without pulling a prebuilt MinIO image.
-FROM docker.io/library/golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea AS build
+FROM docker.io/library/golang:1.27.4-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34 AS build
 WORKDIR /src
 COPY download-modules.sh /usr/local/bin/download-modules
 RUN curl --fail --location --retry 3 https://codeload.github.com/minio/minio/tar.gz/07c3a429bfed433e49018cb0f78a52145d4bedeb -o /tmp/minio.tar.gz \
